@@ -569,17 +569,96 @@ video{background:#cfe0f5}
 
 <!-- PRICING -->
 <section class="pricing" id="pricing" data-label="Pricing">
-  <div class="wrap">
-    <h2 class="big" data-bind="pricing.title">Monthly plans</h2>
-    <p class="sec-lead" data-bind="pricing.lead">Pick the package that matches your content. Every price is per month.</p>
-    <div class="plans" id="plansList"></div>
-    <div class="terms" id="termsList"></div>
-    <p class="note" data-bind="pricing.note">Confirm your content needs and scope with EAGLE CGAA before we start.</p>
-    <div class="hero-actions center">
-      <a class="pill gold" href="#"  target="_blank" rel="noopener noreferrer" data-wa="1" data-bind="pricing.whatsappButton">Ask on WhatsApp</a>
-      <a class="pill ghost" data-mail href="#" data-bind="pricing.emailButton">Send an email</a>
-    </div>
+<style>
+#pl{max-width:900px}
+#pl h2{font-family:var(--disp);font-stretch:112%;font-weight:800;font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.1;text-align:center;margin-bottom:30px}
+#pl h3{font-size:1.2rem;margin-bottom:14px}
+#pl .box{background:#fff;border-radius:18px;padding:22px;margin-bottom:24px;box-shadow:0 10px 30px rgba(11,31,75,.07)}
+#pl .notice{background:#FFF4DE;border:2px solid var(--gold)}
+#pl .notice ul{list-style:disc;padding-left:20px}
+#pl table{width:100%;border-collapse:collapse;text-align:left}
+#pl th{background:var(--ink);color:#fff;padding:12px 10px}
+#pl td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+#pl th:last-child,#pl td:last-child{text-align:right}
+#pl td:last-child{color:var(--blue);font-weight:700}
+#pl .info th:last-child,#pl .info td:last-child{text-align:left}
+#pl .total td{background:#FFF4DE;font-weight:700}
+@media(max-width:560px){#pl .box{padding:14px 10px}#pl table{font-size:.8rem}#pl th,#pl td{padding:9px 5px}}
+</style>
+<div class="wrap" id="pl">
+  <h2>Social Media &amp; IPO<br>Price List</h2>
+
+  <div class="box notice">
+    <h3>Important: IPO Video Policy (Applies to All Plans)</h3>
+    <ul>
+      <li>Videos are made for <b>live IPOs</b>.</li>
+      <li>For any other IPO, a video is made <b>only after</b> its dates are confirmed, valid information is available and a proper official announcement has been made.</li>
+      <li><b>No video</b> is made for an IPO that is only announced or listed as upcoming without these details.</li>
+      <li>This rule applies to <b>every plan</b>, including the Trial Plan.</li>
+    </ul>
   </div>
+
+  <div class="box">
+    <h3>Individual Content Charges</h3>
+    <table>
+      <tr><th>Service</th><th>Duration</th><th>Price</th></tr>
+      <tr><td>Post</td><td>—</td><td>₹300</td></tr>
+      <tr><td>Reel</td><td>30–60 seconds</td><td>₹500</td></tr>
+      <tr><td>Long Reel / Video</td><td>Maximum 4 minutes</td><td>₹1,200</td></tr>
+    </table>
+  </div>
+
+  <div class="box">
+    <h3>IPO Monthly Plans (28 Days)</h3>
+    <table>
+      <tr><th>Plan</th><th>Included Services</th><th>Price</th></tr>
+      <tr><td>Mainboard IPO Plan</td><td>Mainboard IPO posts, reels and long videos</td><td>₹11,000</td></tr>
+      <tr><td>SME IPO Plan</td><td>SME IPO posts, reels and long videos</td><td>₹6,000</td></tr>
+      <tr><td>Combination Plan</td><td>Mainboard + SME IPO posts, reels and long videos</td><td>₹15,000</td></tr>
+    </table>
+  </div>
+
+  <div class="box">
+    <h3>Trial Plan</h3>
+    <table class="info">
+      <tr><th>Details</th><th>Information</th></tr>
+      <tr><td>Plan duration</td><td>1 week (Monday–Saturday)</td></tr>
+      <tr><td>Advance amount</td><td>₹2,500</td></tr>
+      <tr><td>Usage</td><td>Use Post, Reel or Long Reel as required.</td></tr>
+      <tr><td>Deduction</td><td>Each service used is deducted from the ₹2,500 advance.</td></tr>
+    </table>
+  </div>
+
+  <div class="box">
+    <h3>Trial Plan Discounted Charges (10% Off)</h3>
+    <table>
+      <tr><th>Service</th><th>Regular</th><th>Discount</th><th>Trial Price</th></tr>
+      <tr><td>Post</td><td><s>₹300</s></td><td>10%</td><td>₹270</td></tr>
+      <tr><td>Reel (30–60 seconds)</td><td><s>₹500</s></td><td>10%</td><td>₹450</td></tr>
+      <tr><td>Long Reel (maximum 4 minutes)</td><td><s>₹1,200</s></td><td>10%</td><td>₹1,080</td></tr>
+    </table>
+  </div>
+
+  <div class="box">
+    <h3>Trial Plan Balance Example</h3>
+    <table>
+      <tr><th>Service Used</th><th>Quantity</th><th>Rate</th><th>Amount</th></tr>
+      <tr><td>Post</td><td>1</td><td>₹270</td><td>₹270</td></tr>
+      <tr><td>Reel</td><td>2</td><td>₹450</td><td>₹900</td></tr>
+      <tr><td>Long Reel</td><td>1</td><td>₹1,080</td><td>₹1,080</td></tr>
+      <tr class="total"><td>Total Used</td><td>4</td><td></td><td>₹2,250</td></tr>
+      <tr class="total"><td>Balance Left</td><td></td><td></td><td>₹250</td></tr>
+    </table>
+  </div>
+
+  <div id="plansList" hidden></div>
+  <div id="termsList" hidden></div>
+
+  <div class="hero-actions center">
+    <a class="pill gold" href="#" target="_blank" rel="noopener noreferrer" data-wa="1">Ask on WhatsApp</a>
+    <a class="pill ghost" data-mail href="#">Send an email</a>
+  </div>
+</div>
 </section>
 
 <!-- CONTACT -->
